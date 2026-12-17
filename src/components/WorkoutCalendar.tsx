@@ -116,12 +116,20 @@ export function WorkoutCalendar({ onOpenDay }: { onOpenDay: (date: string) => vo
       </GestureDetector>
       <View style={s.summary} testID="calendar-summary">
         <Stat label="Workouts" value={String(summary.workouts)} />
-        <Stat label="Volume" value={fmtKg(summary.volume, state.unit)} />
+        <Stat label="Volume" value={compactLoad(summary.volume, state.unit)} />
         <Stat label="PRs" value={String(summary.prs)} />
         <Stat label="Best streak" value={`${summary.longestStreak} d`} />
       </View>
     </View>
   );
+}
+
+/** Month volume in a small stat chip: "8,450 lb" stays whole, bigger totals become "109k lb" / "1.2M lb". */
+function compactLoad(kg: number, u: Parameters<typeof fmtKg>[1]): string {
+  const v = fromKg(kg, u);
+  if (v < 10_000) return fmtKg(kg, u);
+  if (v < 1_000_000) return `${Math.round(v / 1000)}k ${u}`;
+  return `${(v / 1_000_000).toFixed(1)}M ${u}`;
 }
 
 function Stat({ label, value }: { label: string; value: string }) {

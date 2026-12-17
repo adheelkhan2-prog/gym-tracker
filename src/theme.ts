@@ -5,7 +5,7 @@
 // - Light: warm off-white paper with warm-grey layers and soft shadows.
 // Deep crimson is the rare accent in both (thin lines, small glows, active states, the key number,
 // PR moments). Red never means "error": warnings and deletes use amber with an icon. Media (videos,
-// renders, photos) always sit on their own dark stage panel. See DESIGN.md.
+// renders, photos) always sit on their own dark stage panel.
 //
 // How theming works: `color` is ONE shared object whose values are swapped in place by applyScheme().
 // Style sheets are built lazily with themed(), so they rebuild after a switch; the app re-renders the

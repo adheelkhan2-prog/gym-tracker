@@ -7,8 +7,8 @@ import { Figtree_800ExtraBold } from '@expo-google-fonts/figtree/800ExtraBold';
 import { registerRootComponent } from 'expo';
 import { useFonts } from 'expo-font';
 import { BottomTabBarHeightContext } from 'expo-router/tabs';
-import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View, useColorScheme } from 'react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { StyleSheet, Text, View, useColorScheme, useWindowDimensions } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '../src/components/icons';
@@ -208,12 +208,26 @@ function Demo() {
   );
 }
 
+/** On a phone the demo fills the screen; on a wider screen it sits in a phone-sized frame. */
+function PhoneFrame({ children }: { children: ReactNode }) {
+  const { width, height } = useWindowDimensions();
+  if (width < 600) return <View style={{ flex: 1 }}>{children}</View>;
+  const h = Math.min(height - 48, 880);
+  return (
+    <View style={s.stage}>
+      <View style={[s.phone, { height: h, width: Math.round(h * 0.47) }]}>{children}</View>
+    </View>
+  );
+}
+
 function Root() {
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: color.bg }}>
       <SafeAreaProvider style={{ backgroundColor: color.bg }}>
         <StoreProvider>
-          <Demo />
+          <PhoneFrame>
+            <Demo />
+          </PhoneFrame>
         </StoreProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
@@ -221,6 +235,8 @@ function Root() {
 }
 
 const s = themed(() => StyleSheet.create({
+  stage: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#000' },
+  phone: { overflow: 'hidden', borderRadius: 40, borderWidth: 8, borderColor: '#1c1c20', backgroundColor: color.bg },
   banner: { flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: color.surface2, paddingHorizontal: space.lg, paddingVertical: space.sm },
   bannerText: { flex: 1, fontFamily: font.body, fontSize: size.label, lineHeight: 16, color: color.muted },
   bannerBtn: { borderWidth: 1, borderColor: color.line, borderRadius: 999, paddingHorizontal: space.lg, minHeight: 48, justifyContent: 'center' },
