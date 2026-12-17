@@ -209,6 +209,13 @@ function Demo() {
 }
 
 /** On a phone the demo fills the screen; on a wider screen it sits in a phone-sized frame. */
+// Phones don't show scrollbars, so the demo hides the browser's too (scrolling still works).
+if (typeof document !== 'undefined') {
+  const css = document.createElement('style');
+  css.textContent = '* { scrollbar-width: none; } *::-webkit-scrollbar { display: none; }';
+  document.head.appendChild(css);
+}
+
 function PhoneFrame({ children }: { children: ReactNode }) {
   const { width, height } = useWindowDimensions();
   if (width < 600) return <View style={{ flex: 1 }}>{children}</View>;
